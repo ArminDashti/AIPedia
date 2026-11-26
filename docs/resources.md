@@ -57,6 +57,14 @@ Links collected for reference, grouped by category.
 - https://openbot.run/
 - https://reasonmachines.com/
 - https://agentusecases.ai/
+- https://github.com/nanocoai/nanoclaw
+- https://github.com/nearai/ironclaw
+- https://github.com/letta-ai/
+- https://github.com/zeroclaw-labs/zeroclaw
+- https://github.com/TencentCloud/Octop
+- https://github.com/Anil-matcha/suparagent
+- https://open.bot/
+- https://github.com/nuphos/nuphos
 
 ## Research Agents
 
@@ -91,6 +99,7 @@ Links collected for reference, grouped by category.
 - https://www.llamaindex.ai/llamacloud
 - https://github.com/topoteretes/cognee
 - https://supermemory.ai/
+- https://github.com/khoj-ai/khoj
 
 ## Voice and Speech AI
 
