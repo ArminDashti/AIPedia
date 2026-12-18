@@ -1,0 +1,19 @@
+name = "aipedia-api"
+main = "src/index.ts"
+compatibility_date = "2026-08-31"
+workers_dev = true
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "08e077fd1cbf4ec3a0601f4830a84e89"
+
+[[kv_namespaces]]
+binding = "UPLOADS"
+id = "40ec2f849a7445f6bb425cc2ed3135d5"
+
+[vars]
+CORS_ORIGINS = "*"
