@@ -73,10 +73,16 @@ Links collected for reference, grouped by category.
 - https://www.langflow.org/
 - https://github.com/langgenius/dify
 - https://github.com/milind-soni/OpenMausBot
+- https://github.com/Osmantic/ODS
+- https://github.com/deepseek-ai/dsh-superagent-prototype
+- https://github.com/agno-agi/agno
+- https://github.com/desplega-ai/agent-swarm
 
 ## Research Agents
 
 - https://github.com/assafelovic/gpt-researcher
+- https://github.com/jordan-gibbs/hyperresearch
+- https://thinkingmachines.ai/
 
 ## Sandboxes and Computer Use
 
@@ -91,6 +97,11 @@ Links collected for reference, grouped by category.
 - https://github.com/bytebase/dbhub
 - https://github.com/vibheksoni/stealth-browser-mcp
 - https://github.com/shellhub-io/shellhub
+- https://github.com/mobile-next/mobile-mcp
+- https://mobilenext.ai/
+- https://github.com/Desearch-ai/mcp-desearch
+- https://github.com/jlbadano/ig-mcp
+- https://github.com/stickerdaniel/linkedin-mcp-server
 
 ## Integrations and Unified APIs
 
@@ -122,6 +133,7 @@ Links collected for reference, grouped by category.
 - https://github.com/calesthio/OpenMontage
 - https://github.com/webadderallorg/Recordly
 - https://github.com/biolend83/tubehaus
+- https://github.com/heygen-com/hyperframes
 
 ## Agent Tools and Web Access
 
@@ -129,6 +141,8 @@ Links collected for reference, grouped by category.
 - https://github.com/lexmount/moli
 - https://github.com/browser-act/skills
 - https://github.com/D4Vinci/Scrapling
+- https://github.com/speedyapply/JobSpy
+- https://treg.to/
 
 ## Diagram and Architecture Tools
 
@@ -186,12 +200,17 @@ Links collected for reference, grouped by category.
 - https://github.com/mvanhorn/last30days-skill
 - https://github.com/pablostanley/yoinks
 - https://github.com/breferrari/obsidian-mind
+- https://github.com/hardikpandya/stop-slop
+- https://github.com/Jakeschincariol/instagram-agent-skill
+- https://github.com/borghei/Claude-Skills
+- https://mcp.tc/
 
 ## UI and Design Assets
 
 - https://github.com/iqonicdesignofficial
 - https://github.com/iqonicdesignofficial/hope-ui-design-system
 - https://github.com/better-auth/better-icons
+- https://github.com/dicebear/dicebear
 
 ## LLM Infrastructure and Gateways
 
@@ -208,6 +227,7 @@ Links collected for reference, grouped by category.
 - https://www.librechat.ai/
 - https://anythingllm.com/
 - https://crosswalk.to/
+- https://github.com/aronprins/paperclip-desktop
 
 ## Coding Agents and Editors
 
@@ -230,6 +250,9 @@ Links collected for reference, grouped by category.
 - https://github.com/usestrix/strix
 - https://github.com/j3ssie/metabigor
 - https://kitploit.com/
+- https://github.com/Mafifrizi/ARES
+- https://github.com/qeeqbox/social-analyzer
+- https://github.com/sherlock-project/sherlock
 
 ## Monitoring, Observability, and Evals
 
@@ -239,6 +262,7 @@ Links collected for reference, grouped by category.
 - https://github.com/langfuse/langfuse
 - https://www.coderabbit.ai/
 - https://github.com/confident-ai/deepeval
+- https://contextmode.ai/
 
 ## Guardrails and Safety
 
