@@ -1,0 +1,140 @@
+# Push to main -> checklist gates -> build API/WebUI on the runner ->
+# update AIPedia containers on Irancell-T31.
+#
+# Required GitHub repository secrets (Settings -> Secrets and variables -> Actions):
+#   T3_SSH_PRIVATE_KEY  - passphrase-free ed25519 key for cloud-admin (full PEM)
+#   T3_HOST             - 2.144.27.124
+#   T3_SSH_USER         - cloud-admin
+# Optional: T3_SSH_PORT (secret or repo variable) - default 22 (host sshd).
+
+name: Deploy to Irancell-T31
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'aipedia-api/**'
+      - 'aipedia-webui/**'
+      - '.github/workflows/deploy-t3.yml'
+      - '.github/scripts/**'
+  workflow_dispatch:
+
+# Queue deploys instead of cancelling one mid-flight.
+concurrency:
+  group: deploy-t31-aipedia
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Checklist 1: main branch, required secrets, no .env/key/exe/>5MiB files.
+      - name: Checklist - branch, secrets, and file policy
+        env:
+          T3_SSH_PRIVATE_KEY: ${{ secrets.T3_SSH_PRIVATE_KEY }}
+          T3_HOST: ${{ secrets.T3_HOST }}
+          T3_SSH_USER: ${{ secrets.T3_SSH_USER }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: bash .github/scripts/deploy-checklist.sh
+
+      - name: Detect changed stacks
+        id: areas
+        run: |
+          set -euo pipefail
+          deploy_api=false
+          deploy_webui=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            deploy_api=true
+            deploy_webui=true
+          else
+            before="${{ github.event.before }}"
+            after="${{ github.sha }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+              deploy_api=true
+              deploy_webui=true
+            else
+              while IFS= read -r f; do
+                case "$f" in
+                  aipedia-api/*) deploy_api=true ;;
+                  aipedia-webui/*) deploy_webui=true ;;
+                  .github/*) deploy_api=true; deploy_webui=true ;;
+                esac
+              done < <(git diff --name-only "$before" "$after")
+            fi
+          fi
+          echo "api=$deploy_api" >> "$GITHUB_OUTPUT"
+          echo "webui=$deploy_webui" >> "$GITHUB_OUTPUT"
+
+      - name: Configure SSH
+        env:
+          T3_SSH_PRIVATE_KEY: ${{ secrets.T3_SSH_PRIVATE_KEY }}
+          T3_HOST: ${{ secrets.T3_HOST }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$T3_SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          PORT="${{ secrets.T3_SSH_PORT || vars.T3_SSH_PORT || '22' }}"
+          for attempt in 1 2 3 4 5; do
+            if ssh-keyscan -p "$PORT" -H "$T3_HOST" >> ~/.ssh/known_hosts 2>/dev/null; then
+              break
+            fi
+            echo "ssh-keyscan attempt $attempt failed, retrying..."
+            sleep 5
+            if [ "$attempt" = "5" ]; then
+              echo "::error::Cannot reach $T3_HOST:$PORT via SSH from this runner"
+              exit 1
+            fi
+          done
+
+      # Checklist 2: project test/build gates. A failing step fails the job, so
+      # deploy steps below (no continue-on-error) never run.
+      - name: Set up Go
+        if: steps.areas.outputs.api == 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: aipedia-api/go.mod
+          cache-dependency-path: aipedia-api/go.sum
+
+      - name: Test API (blocks API deploy on failure)
+        if: steps.areas.outputs.api == 'true'
+        working-directory: aipedia-api
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Set up Node
+        if: steps.areas.outputs.webui == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: aipedia-webui/package-lock.json
+
+      - name: Build WebUI (blocks WebUI deploy on failure)
+        if: steps.areas.outputs.webui == 'true'
+        working-directory: aipedia-webui
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy API stack
+        if: steps.areas.outputs.api == 'true'
+        env:
+          T3_HOST: ${{ secrets.T3_HOST }}
+          T3_SSH_USER: ${{ secrets.T3_SSH_USER }}
+          T3_SSH_PORT: ${{ secrets.T3_SSH_PORT || vars.T3_SSH_PORT || '22' }}
+        run: bash .github/scripts/deploy-t3-component.sh api
+
+      - name: Deploy WebUI stack
+        if: steps.areas.outputs.webui == 'true'
+        env:
+          T3_HOST: ${{ secrets.T3_HOST }}
+          T3_SSH_USER: ${{ secrets.T3_SSH_USER }}
+          T3_SSH_PORT: ${{ secrets.T3_SSH_PORT || vars.T3_SSH_PORT || '22' }}
+        run: bash .github/scripts/deploy-t3-component.sh webui
