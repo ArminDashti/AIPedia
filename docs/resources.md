@@ -65,6 +65,14 @@ Links collected for reference, grouped by category.
 - https://github.com/Anil-matcha/suparagent
 - https://open.bot/
 - https://github.com/nuphos/nuphos
+- https://github.com/netease-youdao/LobsterAI
+- https://github.com/microsoft/agent-framework
+- https://github.com/crewaiinc/crewai
+- https://picoclaw.io/
+- https://www.eigent.ai/
+- https://www.langflow.org/
+- https://github.com/langgenius/dify
+- https://github.com/milind-soni/OpenMausBot
 
 ## Research Agents
 
@@ -113,12 +121,14 @@ Links collected for reference, grouped by category.
 - https://github.com/obsproject/obs-studio
 - https://github.com/calesthio/OpenMontage
 - https://github.com/webadderallorg/Recordly
+- https://github.com/biolend83/tubehaus
 
 ## Agent Tools and Web Access
 
 - https://github.com/Panniantong/Agent-Reach
 - https://github.com/lexmount/moli
 - https://github.com/browser-act/skills
+- https://github.com/D4Vinci/Scrapling
 
 ## Diagram and Architecture Tools
 
@@ -195,10 +205,18 @@ Links collected for reference, grouped by category.
 ## Agent UI and Copilots
 
 - https://github.com/CopilotKit/CopilotKit
+- https://www.librechat.ai/
+- https://anythingllm.com/
+- https://crosswalk.to/
 
 ## Coding Agents and Editors
 
 - https://github.com/Kilo-Org/kilocode
+- https://github.com/cline/cline
+- https://github.com/Aider-AI/aider
+- https://github.com/QwenLM/qwen-code
+- https://github.com/zed-industries/zed
+- https://github.com/earendil-works/pi
 
 ## Security and Recon Tools
 
@@ -211,6 +229,7 @@ Links collected for reference, grouped by category.
 - https://github.com/KeygraphHQ/shannon
 - https://github.com/usestrix/strix
 - https://github.com/j3ssie/metabigor
+- https://kitploit.com/
 
 ## Monitoring, Observability, and Evals
 
@@ -228,3 +247,19 @@ Links collected for reference, grouped by category.
 ## Directories and Deals
 
 - https://www.studentoffers.co/
+
+## Networking and Tunneling
+
+- https://github.com/Musixal/Backhaul
+
+## Prompt Libraries
+
+- https://github.com/xai-org/grok-prompts
+
+## Weather and Geospatial APIs
+
+- https://github.com/open-meteo/open-meteo
+
+## Terminal UI Libraries
+
+- https://github.com/anomalyco/opentui
