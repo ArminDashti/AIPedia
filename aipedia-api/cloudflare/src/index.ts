@@ -537,7 +537,8 @@ admin.post('/uploads/logo', async (c) => {
   crypto.getRandomValues(idBytes)
   const name = bytesToHex(idBytes) + kind.ext
   await c.env.UPLOADS.put(`logos/${name}`, buf, { metadata: { contentType: kind.mime } })
-  return c.json({ logoUrl: `https://aipedia-api.armindashti.workers.dev/uploads/logos/${name}` }, 201)
+  const origin = new URL(c.req.url).origin
+  return c.json({ logoUrl: `${origin}/uploads/logos/${name}` }, 201)
 })
 
 app.route('/api/admin', admin)

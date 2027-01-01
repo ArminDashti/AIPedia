@@ -28,6 +28,8 @@ go run ./cmd/server
 
 Default listen: `:8091` (set `ADDR` in `.env` if that port is taken locally).
 
-## Irancell-T3
+## Cloudflare Worker
 
-Use [`docker-compose.t3.yml`](docker-compose.t3.yml) with images `aipedia-api:latest` and `aipedia-webui:latest` on `t3-net`. Public UI: https://aipedia.xaigrok.ir/
+Live API: https://aipedia-api.xaigrok.ir/
+
+The production API runs as a Cloudflare Worker with KV storage under [`cloudflare/`](cloudflare/). GitHub Workers Builds deploys it on pushes to `main`.

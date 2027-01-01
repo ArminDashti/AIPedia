@@ -8,7 +8,7 @@ Vue 3 + Vite + Tailwind (shadcn-style) WebUI for AIPedia, with active SEO for se
 
 SEO includes canonical URL, Open Graph, Twitter cards, `robots.txt`, `sitemap.xml`, JSON-LD `WebSite`, and per-route document titles.
 
-Hosted on Irancell-T3 behind HAProxy.
+Hosted on Cloudflare Workers (Workers Assets) behind https://aipedia.xaigrok.ir/. GitHub Workers Builds deploys on pushes to `main`.
 
 ## Run
 
