@@ -1,4 +1,4 @@
-const API_ORIGIN = "https://aipedia-api.armindashti.workers.dev";
+const API_ORIGIN = "https://aipedia-api.xaigrok.ir";
 
 const EXT_MIME = {
   ".html": "text/html; charset=utf-8",
